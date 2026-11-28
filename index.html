@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostPilot Social Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: calm editorial page, one content-calendar visual in the hero, concept posts as proof of style. */
+:root {
+  --paper: #f4f6fb;
+  --card: #ffffff;
+  --ink: #0d1b2a;
+  --muted: #55627a;
+  --accent: #1f4fff;
+  --accent-ink: #ffffff;
+  --mark: #ffd23f;
+  --hl: #fff2a6;
+  --line: #d9e0ee;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0b1220; --card: #131c2e; --ink: #eaf0fb; --muted: #9aa8c2;
+    --accent: #6f8dff; --accent-ink: #0b1220; --mark: #ffd23f; --hl: rgba(255, 210, 63, 0.3); --line: #25314a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0b1220; --card: #131c2e; --ink: #eaf0fb; --muted: #9aa8c2;
+  --accent: #6f8dff; --accent-ink: #0b1220; --mark: #ffd23f; --hl: rgba(255, 210, 63, 0.3); --line: #25314a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+}
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+header.top { border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a:hover { color: var(--ink); }
+
+.btn {
+  display: inline-block; background: var(--accent); color: var(--accent-ink);
+  padding: 13px 22px; border-radius: 10px; font-weight: 700; text-decoration: none;
+  border: 2px solid var(--accent);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.hero { padding: 56px 0 48px; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+.hero p.lead { margin: 18px 0 26px; font-size: 1.15rem; color: var(--muted); max-width: 34em; }
+.hl { background: linear-gradient(transparent 58%, var(--hl) 58%); }
+
+.cal { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.cal-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; font-weight: 500; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-grid .d { font-size: 0.68rem; text-align: center; color: var(--muted); font-weight: 700; }
+.cell {
+  aspect-ratio: 1; border-radius: 8px; background: var(--paper); border: 1px solid var(--line);
+  font-size: 0.62rem; padding: 3px 4px; color: var(--muted); display: flex; flex-direction: column; justify-content: space-between;
+}
+.cell b { font-size: 0.55rem; letter-spacing: 0.02em; font-weight: 700; color: var(--ink); }
+.cell.reel { background: var(--accent); border-color: var(--accent); }
+.cell.reel, .cell.reel b { color: var(--accent-ink); }
+.cell.car { background: var(--mark); border-color: var(--mark); }
+.cell.car, .cell.car b { color: #0d1b2a; }
+.cell.static { background: var(--card); border-color: var(--ink); }
+.legend { display: flex; gap: 14px; margin-top: 12px; font-size: 0.78rem; color: var(--muted); flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend .l1::before { background: var(--accent); }
+.legend .l2::before { background: var(--mark); }
+.legend .l3::before { background: var(--card); border: 1px solid var(--ink); }
+
+section { padding: 52px 0; }
+section.alt { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sec-head { margin-bottom: 28px; max-width: 40em; }
+.sec-head p { margin-top: 10px; color: var(--muted); }
+
+.grid { display: grid; gap: 16px; }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+section.alt .card { background: var(--paper); }
+.card h3 { margin-bottom: 8px; }
+.card p, .card li { color: var(--muted); font-size: 0.98rem; }
+.card ul { margin: 12px 0 0; padding-left: 18px; }
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+
+/* concept posts */
+.post { aspect-ratio: 1; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 14px; overflow: hidden; }
+.post .kick { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+.post .big { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3.6vw, 2rem); line-height: 1.05; }
+.post .small { font-size: 0.82rem; opacity: 0.9; }
+.p-cafe { background: #1f3d36; color: #f4efe3; }
+.p-cafe .big span { color: #ffd23f; }
+.p-fashion { background: #f2d7e3; color: #3a0f26; }
+.p-clinic { background: #dbeaff; color: #0b2a5b; }
+.concept-note { font-size: 0.85rem; color: var(--muted); margin-top: 18px; }
+
+.steps { counter-reset: s; display: grid; gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; }
+.steps li { counter-increment: s; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.steps li::before { content: counter(s); display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; color: var(--accent); margin-bottom: 6px; }
+.steps h3 { margin-bottom: 6px; }
+.steps p { color: var(--muted); font-size: 0.95rem; }
+
+.price { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); font-weight: 700; color: var(--ink); }
+.featured { border: 2px solid var(--accent); }
+
+details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+details + details { margin-top: 10px; }
+summary { cursor: pointer; font-weight: 700; }
+details p { margin-top: 10px; color: var(--muted); }
+
+.contact { text-align: left; }
+.contact-box { background: var(--ink); color: var(--paper); border-radius: 20px; padding: 40px 28px; }
+.contact-box h2 { color: var(--paper); }
+.contact-box p { margin: 12px 0 22px; max-width: 36em; opacity: 0.85; }
+.contact-box .btn { background: var(--mark); border-color: var(--mark); color: #0d1b2a; }
+.contact-box .btn.ghost { background: transparent; color: var(--paper); border-color: rgba(255,255,255,0.35); }
+.contact-meta { margin-top: 20px; font-size: 0.95rem; opacity: 0.9; }
+footer { padding: 28px 0 40px; color: var(--muted); font-size: 0.88rem; }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .g3 { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .g2, .steps { grid-template-columns: 1fr; }
+  body { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">PostPilot</a>
+    <nav aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#work">Sample work</a>
+      <a href="#process">How it works</a>
+      <a href="#packages">Packages</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Your social media, posted on time and <span class="hl">designed to look like your brand</span>.</h1>
+        <p class="lead">I plan, design, write and publish your Instagram and Facebook content every month for a fixed monthly fee, so you can run your business instead of thinking about what to post.</p>
+        <div class="row">
+          <a class="btn" id="cta-wa" href="#contact">Get a free sample for your page</a>
+          <a class="btn ghost" href="#work">See sample work</a>
+        </div>
+      </div>
+
+      <div class="cal" aria-label="Example monthly content calendar">
+        <div class="cal-head"><span>Example month plan</span><span>12 posts</span></div>
+        <div class="cal-grid" id="calendar"></div>
+        <div class="legend"><span class="l1">Reel</span><span class="l2">Carousel</span><span class="l3">Single post</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What you get every month</h2>
+        <p>Everything needed to keep your page active, consistent and on brand. One person, one monthly fee.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card"><span class="tag">Plan</span><h3>Monthly content calendar</h3><p>A full month of post ideas mapped to dates, mixing offers, product highlights, behind-the-scenes and customer questions.</p></div>
+        <div class="card"><span class="tag">Design</span><h3>Branded visuals</h3><p>Posts, carousels and story designs made in Canva using your colors, logo and fonts, so every post looks like the same business.</p></div>
+        <div class="card"><span class="tag">Write</span><h3>Captions and hashtags</h3><p>Clear captions in English or Roman Urdu with a call to action, plus hashtags chosen for your niche and city.</p></div>
+        <div class="card"><span class="tag">Publish</span><h3>Scheduling and posting</h3><p>Posts go live at the times your customers are most active. You approve the plan first, then I handle the rest.</p></div>
+        <div class="card"><span class="tag">Reply</span><h3>Comment and message check</h3><p>Optional daily check of comments and inbox messages, passing real orders and questions to you straight away.</p></div>
+        <div class="card"><span class="tag">Report</span><h3>Simple monthly report</h3><p>A one-page summary of what was posted, which posts worked best, and what to change next month.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Sample work</h2>
+        <p>Three post concepts for different kinds of businesses, showing the style and layout you can expect.</p>
+      </div>
+      <div class="grid g3">
+        <div>
+          <div class="post p-cafe"><div class="kick">Cafe</div><div class="big">Fresh beans.<br><span>Fresh start.</span></div><div class="small">Open daily 9am to 11pm</div></div>
+          <h3>Cafe daily special</h3>
+          <p class="muted">Bold single post for a menu highlight, with the offer readable at a glance.</p>
+        </div>
+        <div>
+          <div class="post p-fashion"><div class="kick">New arrival</div><div class="big">Winter collection is here</div><div class="small">Swipe to see all 6 designs</div></div>
+          <h3>Fashion carousel cover</h3>
+          <p class="muted">Cover slide that makes people swipe, followed by one product per slide.</p>
+        </div>
+        <div>
+          <div class="post p-clinic"><div class="kick">Health tip</div><div class="big">3 habits for stronger teeth</div><div class="small">Book your checkup this week</div></div>
+          <h3>Clinic awareness post</h3>
+          <p class="muted">Helpful tip that builds trust, with a clear booking call to action.</p>
+        </div>
+      </div>
+      <p class="concept-note">These are sample concepts made to show my design style, not posts from past clients.</p>
+    </div>
+  </section>
+
+  <section id="process" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How it works</h2>
+        <p>Start with a free sample. If you like it, we continue. If not, you owe nothing.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Free sample</h3><p>I look at your page and create 3 sample posts for it at no cost.</p></li>
+        <li><h3>Month plan</h3><p>If you like them, I send a full content calendar for you to approve.</p></li>
+        <li><h3>Posting</h3><p>I design, schedule and publish every post on the agreed days.</p></li>
+        <li><h3>Report</h3><p>Each month you get a short report and a plan for the next one.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Monthly packages</h2>
+        <p>Pick the amount of content that fits your business. Message me for the current price of each package.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card">
+          <span class="tag">Starter</span>
+          <h3>8 posts a month</h3>
+          <ul><li>Monthly content calendar</li><li>8 designed posts with captions</li><li>Scheduling and posting</li><li>Monthly report</li></ul>
+          <div class="price">Message for price</div>
+        </div>
+        <div class="card featured">
+          <span class="tag">Growth</span>
+          <h3>12 posts and 8 stories</h3>
+          <ul><li>Everything in Starter</li><li>12 posts including carousels</li><li>8 branded story designs</li><li>Comment and message check</li></ul>
+          <div class="price">Message for price</div>
+        </div>
+        <div class="card">
+          <span class="tag">Full</span>
+          <h3>20 posts, stories and reel scripts</h3>
+          <ul><li>Everything in Growth</li><li>20 posts a month</li><li>4 short reel scripts with shot lists</li><li>Priority replies</li></ul>
+          <div class="price">Message for price</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2>Questions</h2></div>
+      <div style="max-width: 760px;">
+        <details><summary>Do I have to share my passwords?</summary><p>No. You add me as an editor through Meta Business Suite, and you can remove my access at any time.</p></details>
+        <details><summary>Can I approve posts before they go live?</summary><p>Yes. You receive the full month plan first and can request changes before anything is published.</p></details>
+        <details><summary>Do you promise a number of followers or sales?</summary><p>No. I can promise consistent, well-designed posting on the agreed schedule. Growth depends on your product, prices and audience, and I will show you what is working in each report.</p></details>
+        <details><summary>What if I want to stop?</summary><p>Packages run month to month. Tell me before the next month starts and we stop, with no long contract.</p></details>
+        <details><summary>Which platforms do you cover?</summary><p>Instagram and Facebook. Other platforms can be discussed after the free sample.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2>Get 3 free sample posts for your page</h2>
+        <p>Send me your business name and page link. I will reply with 3 sample posts made for your brand, with no charge and no obligation.</p>
+        <div class="row">
+          <a class="btn" id="wa-link" href="#contact">Message on WhatsApp</a>
+          <a class="btn ghost" id="mail-link" href="#contact">Send an email</a>
+        </div>
+        <div class="contact-meta" id="contact-meta"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="yr"></span> PostPilot. Social media management.</div>
+</footer>
+
+<script>
+/* EDIT THESE THREE LINES with your real details, then re-publish. */
+var CONTACT = {
+  whatsapp: "923359156548",       /* country code + number, no plus sign or spaces */
+  whatsappShown: "+92 335 9156548",
+  email: "ebtaysaam.automation@gmail.com"
+};
+
+(function () {
+  var msg = encodeURIComponent("Hi, I saw your portfolio and I would like the free sample posts for my page.");
+  var wa = "https://wa.me/" + CONTACT.whatsapp + "?text=" + msg;
+  var waEls = ["cta-wa", "wa-link"];
+  for (var i = 0; i < waEls.length; i++) { document.getElementById(waEls[i]).setAttribute("href", wa); }
+  document.getElementById("mail-link").setAttribute("href", "mailto:" + CONTACT.email);
+  document.getElementById("contact-meta").textContent = "WhatsApp: " + CONTACT.whatsappShown + "   |   Email: " + CONTACT.email;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* example calendar: day number, type */
+  var plan = { 2: "reel", 4: "static", 6: "car", 9: "static", 11: "reel", 13: "car", 16: "static", 18: "reel", 20: "car", 23: "static", 25: "reel", 27: "car" };
+  var labels = { reel: "Reel", car: "Carousel", static: "Post" };
+  var days = ["M", "T", "W", "T", "F", "S", "S"];
+  var grid = document.getElementById("calendar");
+  var html = "";
+  for (var d = 0; d < 7; d++) { html += '<div class="d">' + days[d] + "</div>"; }
+  for (var n = 1; n <= 28; n++) {
+    var t = plan[n];
+    html += '<div class="cell ' + (t || "") + '"><span>' + n + "</span>" + (t ? "<b>" + labels[t] + "</b>" : "<b></b>") + "</div>";
+  }
+  grid.innerHTML = html;
+})();
+</script>
+</body>
+</html>
